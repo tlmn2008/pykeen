@@ -1,0 +1,53 @@
+{
+  "repo": "pykeen",
+  "cuda_usage": "纯 Python，GPU 计算全部经 PyTorch(torch 2.10.0+corex) 走 CoreX ivcore11；无第一方 .cu/CMake，compile 不适用。",
+  "blockers": [
+    {
+      "id": "lightning-ddp-nccl-multi-gpu",
+      "symptom": "tests/test_lightning.py::test_lit_training[*] 全部失败：Lightning Trainer 使用 accelerator=\"auto\" 且默认 devices=\"auto\"，自动选中 2 张可见 GPU → 切换到 DDP 策略 → 多进程 NCCL 初始化失败：'ncclUnhandledCudaError: Call to CUDA function failed. Failed to CUDA calloc 1572864 bytes'（GLOBAL_RANK 1, MEMBER 2/2）。",
+      "classification": "workaround-able",
+      "is_corex_related": true,
+      "attempt": "确认单卡可正常训练（devices=1 时 lit_pipeline 在 cuda:0 上完成 2 个 epoch）。将 tests/test_lightning.py 两处 trainer_kwargs 增加 'devices': 1，把用例钉在单一 ivcore11 设备上运行，既执行了 GPU 训练路径，又满足 ≤2 GPU/rank 红线并规避 CoreX 下 pytest 内多进程 DDP/NCCL 初始化失败。",
+      "result": "已解决：test_lightning.py 69 个用例全部通过。",
+      "terminal": false
+    },
+    {
+      "id": "torchvision-feature-extraction-submodule",
+      "symptom": "tests/test_nn/test_representation.py::VisualRepresentationTestCase / WikidataVisualRepresentationTestCase 多个用例失败：AttributeError: module 'torchvision.models' has no attribute 'feature_extraction'（src/pykeen/nn/vision/representation.py:150）。",
+      "classification": "workaround-able",
+      "is_corex_related": true,
+      "attempt": "CoreX torchvision 构建(0.25.0+corex)在 `from torchvision import models` 时未自动导入 feature_extraction 子模块（hasattr=False），但显式 `import torchvision.models.feature_extraction` 可用。在 representation.py 的 import try 块中显式导入该子模块以注册属性。",
+      "result": "已解决：VisualRepresentation 全部通过、WikidataVisualRepresentation 除 dropout 外全部通过。",
+      "terminal": false
+    },
+    {
+      "id": "tensorboard-missing-absl",
+      "symptom": "tests/test_trackers.py::TensorboardTrackerTests::* 全部失败：导入 torch.utils.tensorboard → tensorboard → ModuleNotFoundError: No module named 'absl'。",
+      "classification": "workaround-able",
+      "is_corex_related": false,
+      "attempt": "tensorboard 已安装但缺少依赖 absl-py。执行 `pip install absl-py`。",
+      "result": "已解决：TensorboardTrackerTests 5 个用例全部通过。",
+      "terminal": false
+    },
+    {
+      "id": "torch-sparse-no-metis",
+      "symptom": "tests/test_nn/test_node_piece.py::MetisAnchorTokenizerTests::test_call 失败：RuntimeError: Not compiled with METIS support（torch_sparse 0.6.16 预编译 wheel 未启用 METIS 图划分）。",
+      "classification": "workaround-able",
+      "is_corex_related": false,
+      "attempt": "安装 libmetis-dev(5.1.0)，用 CoreX clang++ 以 FORCE_ONLY_CPU=1 WITH_METIS=1 从源码重建 torch_sparse：(1) 首次缺 omp.h → (2) 补 GCC omp.h 整目录导致 x86 intrinsic(mmintrin.h) 与 CoreX clang 不兼容 → (3) 仅隔离 omp.h + -fopenmp=libgomp 后编过 OpenMP，最终卡在 metis_cpu.cpp：METIS_PartGraphRecursive/METIS_PartGraphKway 'no matching function'——torch_sparse 源码期望的 METIS API 与发行版 libmetis 5.1.0 的 idx_t 宽度/签名不匹配。",
+      "result": "未解决：属 torch_sparse↔system-METIS 版本不匹配，与 ivcore11 硬件无关（在缺 METIS 构建的 NVIDIA 机器上同样失败）；为可选 CPU 图划分功能，仅影响 1 个用例。保留为 1 个 failed。",
+      "terminal": false
+    },
+    {
+      "id": "wikidata-visual-dropout-assertion",
+      "symptom": "tests/test_nn/test_representation.py::WikidataVisualRepresentationTestCase::test_dropout 失败：assert not (a[0:1] == a).all()（trainable=False 的 Wikidata 视觉表示在 20 次前向中输出完全一致，dropout 未产生随机差异）。",
+      "classification": "workaround-able",
+      "is_corex_related": false,
+      "attempt": "在 CPU（CUDA_VISIBLE_DEVICES=\"\"）上复跑同一用例，仍稳定失败——与设备无关，非 ivcore11/GPU 问题；根因为 trainable=False 分支下缓存表示 + 上游/ torchvision 版本行为，属上游用例问题。",
+      "result": "未解决但确认非 CoreX：CPU/GPU 表现一致。保留为 1 个 failed，不误记为 CoreX 阻塞。",
+      "terminal": false
+    }
+  ],
+  "terminal_blockers": [],
+  "note": "无 terminal 阻塞。未遇到 FP64/double 相关失败：pykeen 默认 float32，测试未在 GPU 上断言 float64。>2 GPU/rank 仅出现在 lightning 的 devices=auto，已按红线降到单卡。"
+}

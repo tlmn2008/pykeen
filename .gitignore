@@ -53,6 +53,9 @@ coverage.xml
 
 # Django stuff:
 *.log
+# CoreX(ivcore11) migration: keep the authoritative per-case test evidence tracked
+!corex_port/test/test.log
+!corex_port/build/*.log
 local_settings.py
 db.sqlite3
 

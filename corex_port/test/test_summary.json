@@ -1,0 +1,92 @@
+{
+  "repo": "pykeen",
+  "device": "Iluvatar BI-V150 (ivcore11)",
+  "torch_version": "2.10.0+corex.4.5.0.20260630",
+  "test_command": "python3 -m pytest tests/ -v -rA --timeout=600 --timeout-method=thread -p no:cacheprovider",
+  "scope": "完整 tests/ 套件（3010 个用例，另含 395 个 unittest subTest）。resolve_device() 默认 cuda，GPU 相关用例真实运行在 ivcore11。",
+  "tests_run": 3010,
+  "tests_passed": 2811,
+  "tests_failed": 2,
+  "tests_skipped": 197,
+  "duration_seconds": 1023,
+  "metrics": [
+    {
+      "name": "pass_rate_over_executed",
+      "metric_type": "pass_rate",
+      "value": 0.99929,
+      "unit": "ratio",
+      "config": "passed/(passed+failed)=2811/2813",
+      "device": "ivcore11",
+      "source": "pytest"
+    },
+    {
+      "name": "pass_rate_over_collected",
+      "metric_type": "pass_rate",
+      "value": 0.93389,
+      "unit": "ratio",
+      "config": "passed/collected=2811/3010",
+      "device": "ivcore11",
+      "source": "pytest"
+    }
+  ],
+  "failed_tests": [
+    {
+      "name": "tests/test_nn/test_node_piece.py::MetisAnchorTokenizerTests::test_call",
+      "reason": "RuntimeError: Not compiled with METIS support（torch_sparse 预编译 wheel 未启用 METIS）。非 CoreX 问题，见 blockers.json:torch-sparse-no-metis。"
+    },
+    {
+      "name": "tests/test_nn/test_representation.py::WikidataVisualRepresentationTestCase::test_dropout",
+      "reason": "assert not (a[0:1]==a).all() 失败；在 CPU 上同样复现，与 ivcore11/GPU 无关（上游/torchvision 行为）。见 blockers.json:wikidata-visual-dropout-assertion。"
+    }
+  ],
+  "skipped_reasons": [
+    {
+      "reason": "指标语义不适用（dispersion/几何均值/Z-normalized/闭式期望方差/权重解释/Count 不支持权重等按设计跳过）",
+      "count": 94,
+      "legitimate": true,
+      "note": "上游 rank-based metrics 测试框架针对不适用组合的设计性跳过，与 CoreX 无关。"
+    },
+    {
+      "reason": "模型/交互无法通过 CLI 选择（Cannot choose interaction via CLI / No support for tokenizers_kwargs via CLI 等）",
+      "count": 24,
+      "legitimate": true,
+      "note": "特定模型不支持 CLI 配置路径，上游设计约束，与 CoreX 无关。"
+    },
+    {
+      "reason": "损失/指标不支持 sample weights（does not support sample weights / sampling weight interpretation）",
+      "count": 22,
+      "legitimate": true,
+      "note": "对应损失或指标本身不支持样本权重，按设计跳过，与 CoreX 无关。"
+    },
+    {
+      "reason": "缺少可选依赖包（pyobo/ogb/IPython/wordcloud/seaborn）",
+      "count": 19,
+      "legitimate": true,
+      "note": "均为 pykeen 可选功能依赖，未安装即跳过；与 ivcore11 硬件无关。"
+    },
+    {
+      "reason": "其它上游测试设计跳过（reinvestigate/非确定性/多进程/单张量正交正则/functional interaction/HPO defaults 等）",
+      "count": 16,
+      "legitimate": true,
+      "note": "上游用例自身标注的设计性或历史遗留跳过，与 CoreX 无关。"
+    },
+    {
+      "reason": "抽象基类测试用例未设置 cls（The class variable `cls` was not set）",
+      "count": 11,
+      "legitimate": true,
+      "note": "unittest-templates 抽象基类占位，本就不应执行，与 CoreX 无关。"
+    },
+    {
+      "reason": "指标需要 candidates（requires candidates）",
+      "count": 9,
+      "legitimate": true,
+      "note": "Z/Adjusted 系列指标需候选集，缺省场景按设计跳过，与 CoreX 无关。"
+    },
+    {
+      "reason": "归纳式模型与 pipeline/CLI 不兼容（Inductive models are not compatible）",
+      "count": 2,
+      "legitimate": true,
+      "note": "归纳式模型不适用于这些运行路径，上游设计约束，与 CoreX 无关。"
+    }
+  ]
+}

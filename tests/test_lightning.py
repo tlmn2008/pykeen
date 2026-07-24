@@ -98,6 +98,13 @@ def test_lit_training(model, model_kwargs, training_loop):
         trainer_kwargs={
             # automatically choose accelerator
             "accelerator": "auto",
+            # CoreX(ivcore11) adaptation: pin to a single device. Lightning's default
+            # devices="auto" selects all visible GPUs (2 here) and switches to the DDP
+            # strategy, whose multi-process NCCL init fails on CoreX under pytest
+            # ("ncclUnhandledCudaError: Failed to CUDA calloc"). A single device keeps
+            # the pykeen GPU training path executing on ivcore11 and stays within the
+            # <=2 GPU/rank red line.
+            "devices": 1,
             # defaults to TensorBoard; explicitly disabled here
             "logger": False,
             # disable checkpointing
@@ -122,6 +129,10 @@ def test_lit_pipeline_with_dataset_without_validation():
         trainer_kwargs={
             # automatically choose accelerator
             "accelerator": "auto",
+            # CoreX(ivcore11) adaptation: pin to a single device (see note above);
+            # avoids the DDP/NCCL multi-process init failure while still exercising
+            # the GPU training path within the <=2 GPU/rank red line.
+            "devices": 1,
             # defaults to TensorBoard; explicitly disabled here
             "logger": False,
             # disable checkpointing

@@ -26,6 +26,12 @@ try:
     from PIL import Image
     from torchvision import models
     from torchvision import transforms as vision_transforms
+
+    # CoreX(ivcore11) adaptation: the CoreX torchvision build (0.25.0+corex) does not
+    # auto-import the ``feature_extraction`` submodule when ``torchvision.models`` is
+    # imported, so ``models.feature_extraction`` raises AttributeError. Import it
+    # explicitly to register the attribute (matches upstream torchvision behaviour).
+    from torchvision.models import feature_extraction  # noqa: F401
 except ImportError:
     models = vision_transforms = Image = None
 

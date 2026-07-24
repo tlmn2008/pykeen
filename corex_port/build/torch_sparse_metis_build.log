@@ -1,0 +1,199 @@
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Collecting torch_sparse==0.6.16
+  Using cached torch_sparse-0.6.16.tar.gz (208 kB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: torch_sparse
+  Building wheel for torch_sparse (pyproject.toml): started
+  Building wheel for torch_sparse (pyproject.toml): still running...
+  Building wheel for torch_sparse (pyproject.toml): still running...
+  Building wheel for torch_sparse (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Building wheel for torch_sparse (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [175 lines of output]
+      /usr/local/lib/python3.12/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+      
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+      
+              License :: OSI Approved :: MIT License
+      
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/__init__.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/add.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/bandwidth.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/cat.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/coalesce.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/convert.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/diag.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/eye.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/index_select.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/masked_select.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/matmul.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/metis.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/mul.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/narrow.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/permute.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/reduce.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/rw.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/saint.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/sample.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/select.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/spadd.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/spmm.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/spspmm.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/storage.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/tensor.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/testing.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/transpose.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      copying torch_sparse/utils.py -> build/lib.linux-x86_64-cpython-312/torch_sparse
+      running egg_info
+      writing torch_sparse.egg-info/PKG-INFO
+      writing dependency_links to torch_sparse.egg-info/dependency_links.txt
+      writing requirements to torch_sparse.egg-info/requires.txt
+      writing top-level names to torch_sparse.egg-info/top_level.txt
+      reading manifest file 'torch_sparse.egg-info/SOURCES.txt'
+      reading manifest template 'MANIFEST.in'
+      warning: no previously-included files matching '*' found under directory 'third_party/parallel-hashmap/css'
+      warning: no previously-included files matching '*' found under directory 'third_party/parallel-hashmap/html'
+      warning: no previously-included files matching '*' found under directory 'third_party/parallel-hashmap/tests'
+      warning: no previously-included files matching '*' found under directory 'third_party/parallel-hashmap/examples'
+      warning: no previously-included files matching '*' found under directory 'third_party/parallel-hashmap/benchmark'
+      warning: no previously-included files matching '*' found under directory 'test'
+      warning: no previously-included files matching '*' found under directory 'benchmark'
+      adding license file 'LICENSE'
+      writing manifest file 'torch_sparse.egg-info/SOURCES.txt'
+      running build_ext
+      building 'torch_sparse._convert_cpu' extension
+      creating build/temp.linux-x86_64-cpython-312/csrc
+      creating build/temp.linux-x86_64-cpython-312/csrc/cpu
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/convert.cpp -o build/temp.linux-x86_64-cpython-312/csrc/convert.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_convert_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/cpu/convert_cpu.cpp -o build/temp.linux-x86_64-cpython-312/csrc/cpu/convert_cpu.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_convert_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      In file included from csrc/cpu/convert_cpu.cpp:5:
+      In file included from csrc/cpu/utils.h:4:
+      In file included from third_party/parallel-hashmap/parallel_hashmap/phmap.h:121:
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:241:36: warning: builtin __has_trivial_destructor is deprecated; use __is_trivially_destructible instead [-Wdeprecated-builtins]
+        241 |     : std::integral_constant<bool, __has_trivial_destructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:246:36: warning: builtin __has_trivial_constructor is deprecated; use __is_trivially_constructible instead [-Wdeprecated-builtins]
+        246 |     : std::integral_constant<bool, __has_trivial_constructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:252:36: warning: builtin __has_trivial_copy is deprecated; use __is_trivially_copyable instead [-Wdeprecated-builtins]
+        252 |     : std::integral_constant<bool, __has_trivial_copy(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:259:17: warning: builtin __has_trivial_assign is deprecated; use __is_trivially_assignable instead [-Wdeprecated-builtins]
+        259 |           bool, __has_trivial_assign(typename std::remove_reference<T>::type) &&
+            |                 ^
+      4 warnings generated.
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -shared -fopenmp=libgomp -L/usr/lib/gcc/x86_64-linux-gnu/13 -lgomp -fopenmp=libgomp build/temp.linux-x86_64-cpython-312/csrc/convert.o build/temp.linux-x86_64-cpython-312/csrc/cpu/convert_cpu.o -L/usr/local/lib/python3.12/site-packages/torch/lib -L/usr/local/lib -lmetis -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-312/torch_sparse/_convert_cpu.so -s
+      building 'torch_sparse._diag_cpu' extension
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/cpu/diag_cpu.cpp -o build/temp.linux-x86_64-cpython-312/csrc/cpu/diag_cpu.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_diag_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      In file included from csrc/cpu/diag_cpu.cpp:3:
+      In file included from csrc/cpu/utils.h:4:
+      In file included from third_party/parallel-hashmap/parallel_hashmap/phmap.h:121:
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:241:36: warning: builtin __has_trivial_destructor is deprecated; use __is_trivially_destructible instead [-Wdeprecated-builtins]
+        241 |     : std::integral_constant<bool, __has_trivial_destructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:246:36: warning: builtin __has_trivial_constructor is deprecated; use __is_trivially_constructible instead [-Wdeprecated-builtins]
+        246 |     : std::integral_constant<bool, __has_trivial_constructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:252:36: warning: builtin __has_trivial_copy is deprecated; use __is_trivially_copyable instead [-Wdeprecated-builtins]
+        252 |     : std::integral_constant<bool, __has_trivial_copy(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:259:17: warning: builtin __has_trivial_assign is deprecated; use __is_trivially_assignable instead [-Wdeprecated-builtins]
+        259 |           bool, __has_trivial_assign(typename std::remove_reference<T>::type) &&
+            |                 ^
+      4 warnings generated.
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/diag.cpp -o build/temp.linux-x86_64-cpython-312/csrc/diag.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_diag_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -shared -fopenmp=libgomp -L/usr/lib/gcc/x86_64-linux-gnu/13 -lgomp -fopenmp=libgomp build/temp.linux-x86_64-cpython-312/csrc/cpu/diag_cpu.o build/temp.linux-x86_64-cpython-312/csrc/diag.o -L/usr/local/lib/python3.12/site-packages/torch/lib -L/usr/local/lib -lmetis -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-312/torch_sparse/_diag_cpu.so -s
+      building 'torch_sparse._ego_sample_cpu' extension
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/cpu/ego_sample_cpu.cpp -o build/temp.linux-x86_64-cpython-312/csrc/cpu/ego_sample_cpu.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_ego_sample_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      In file included from csrc/cpu/ego_sample_cpu.cpp:5:
+      In file included from csrc/cpu/utils.h:4:
+      In file included from third_party/parallel-hashmap/parallel_hashmap/phmap.h:121:
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:241:36: warning: builtin __has_trivial_destructor is deprecated; use __is_trivially_destructible instead [-Wdeprecated-builtins]
+        241 |     : std::integral_constant<bool, __has_trivial_destructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:246:36: warning: builtin __has_trivial_constructor is deprecated; use __is_trivially_constructible instead [-Wdeprecated-builtins]
+        246 |     : std::integral_constant<bool, __has_trivial_constructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:252:36: warning: builtin __has_trivial_copy is deprecated; use __is_trivially_copyable instead [-Wdeprecated-builtins]
+        252 |     : std::integral_constant<bool, __has_trivial_copy(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:259:17: warning: builtin __has_trivial_assign is deprecated; use __is_trivially_assignable instead [-Wdeprecated-builtins]
+        259 |           bool, __has_trivial_assign(typename std::remove_reference<T>::type) &&
+            |                 ^
+      4 warnings generated.
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/ego_sample.cpp -o build/temp.linux-x86_64-cpython-312/csrc/ego_sample.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_ego_sample_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -shared -fopenmp=libgomp -L/usr/lib/gcc/x86_64-linux-gnu/13 -lgomp -fopenmp=libgomp build/temp.linux-x86_64-cpython-312/csrc/cpu/ego_sample_cpu.o build/temp.linux-x86_64-cpython-312/csrc/ego_sample.o -L/usr/local/lib/python3.12/site-packages/torch/lib -L/usr/local/lib -lmetis -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-312/torch_sparse/_ego_sample_cpu.so -s
+      building 'torch_sparse._hgt_sample_cpu' extension
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/cpu/hgt_sample_cpu.cpp -o build/temp.linux-x86_64-cpython-312/csrc/cpu/hgt_sample_cpu.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_hgt_sample_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      In file included from csrc/cpu/hgt_sample_cpu.cpp:3:
+      In file included from csrc/cpu/utils.h:4:
+      In file included from third_party/parallel-hashmap/parallel_hashmap/phmap.h:121:
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:241:36: warning: builtin __has_trivial_destructor is deprecated; use __is_trivially_destructible instead [-Wdeprecated-builtins]
+        241 |     : std::integral_constant<bool, __has_trivial_destructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:246:36: warning: builtin __has_trivial_constructor is deprecated; use __is_trivially_constructible instead [-Wdeprecated-builtins]
+        246 |     : std::integral_constant<bool, __has_trivial_constructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:252:36: warning: builtin __has_trivial_copy is deprecated; use __is_trivially_copyable instead [-Wdeprecated-builtins]
+        252 |     : std::integral_constant<bool, __has_trivial_copy(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:259:17: warning: builtin __has_trivial_assign is deprecated; use __is_trivially_assignable instead [-Wdeprecated-builtins]
+        259 |           bool, __has_trivial_assign(typename std::remove_reference<T>::type) &&
+            |                 ^
+      4 warnings generated.
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/hgt_sample.cpp -o build/temp.linux-x86_64-cpython-312/csrc/hgt_sample.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_hgt_sample_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -shared -fopenmp=libgomp -L/usr/lib/gcc/x86_64-linux-gnu/13 -lgomp -fopenmp=libgomp build/temp.linux-x86_64-cpython-312/csrc/cpu/hgt_sample_cpu.o build/temp.linux-x86_64-cpython-312/csrc/hgt_sample.o -L/usr/local/lib/python3.12/site-packages/torch/lib -L/usr/local/lib -lmetis -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-312/torch_sparse/_hgt_sample_cpu.so -s
+      building 'torch_sparse._metis_cpu' extension
+      /usr/local/corex/bin/clang++ -fopenmp=libgomp -fPIC -DWITH_PYTHON -DWITH_METIS -Icsrc -Ithird_party/parallel-hashmap -I/usr/local/lib/python3.12/site-packages/torch/include -I/usr/local/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/include/python3.12 -c csrc/cpu/metis_cpu.cpp -o build/temp.linux-x86_64-cpython-312/csrc/cpu/metis_cpu.o -D__ILUVATAR__ -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_metis_cpu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+      In file included from csrc/cpu/metis_cpu.cpp:11:
+      In file included from csrc/cpu/utils.h:4:
+      In file included from third_party/parallel-hashmap/parallel_hashmap/phmap.h:121:
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:241:36: warning: builtin __has_trivial_destructor is deprecated; use __is_trivially_destructible instead [-Wdeprecated-builtins]
+        241 |     : std::integral_constant<bool, __has_trivial_destructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:246:36: warning: builtin __has_trivial_constructor is deprecated; use __is_trivially_constructible instead [-Wdeprecated-builtins]
+        246 |     : std::integral_constant<bool, __has_trivial_constructor(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:252:36: warning: builtin __has_trivial_copy is deprecated; use __is_trivially_copyable instead [-Wdeprecated-builtins]
+        252 |     : std::integral_constant<bool, __has_trivial_copy(T) &&
+            |                                    ^
+      third_party/parallel-hashmap/parallel_hashmap/phmap_base.h:259:17: warning: builtin __has_trivial_assign is deprecated; use __is_trivially_assignable instead [-Wdeprecated-builtins]
+        259 |           bool, __has_trivial_assign(typename std::remove_reference<T>::type) &&
+            |                 ^
+      csrc/cpu/metis_cpu.cpp:51:5: error: no matching function for call to 'METIS_PartGraphRecursive'
+         51 |     METIS_PartGraphRecursive(&nvtxs, &ncon, xadj, adjncy, vwgt, NULL, adjwgt,
+            |     ^~~~~~~~~~~~~~~~~~~~~~~~
+      /usr/include/metis.h:185:16: note: candidate function not viable: no known conversion from 'int64_t *' (aka 'long *') to 'idx_t *' (aka 'int *') for 1st argument
+        185 | METIS_API(int) METIS_PartGraphRecursive(idx_t *nvtxs, idx_t *ncon, idx_t *xadj,
+            |                ^                        ~~~~~~~~~~~~
+      csrc/cpu/metis_cpu.cpp:54:5: error: no matching function for call to 'METIS_PartGraphKway'
+         54 |     METIS_PartGraphKway(&nvtxs, &ncon, xadj, adjncy, vwgt, NULL, adjwgt,
+            |     ^~~~~~~~~~~~~~~~~~~
+      /usr/include/metis.h:190:16: note: candidate function not viable: no known conversion from 'int64_t *' (aka 'long *') to 'idx_t *' (aka 'int *') for 1st argument
+        190 | METIS_API(int) METIS_PartGraphKway(idx_t *nvtxs, idx_t *ncon, idx_t *xadj,
+            |                ^                   ~~~~~~~~~~~~
+      4 warnings and 2 errors generated.
+      error: command '/usr/local/corex/bin/clang++' failed with exit code 1
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for torch_sparse
+Failed to build torch_sparse
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> torch_sparse

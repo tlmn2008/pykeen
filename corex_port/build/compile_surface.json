@@ -1,0 +1,21 @@
+{
+  "compile_status": "not_applicable",
+  "reason": "pykeen 是纯 Python 知识图谱嵌入库，无第一方 .cu/.cpp/CMake/构建产物；GPU 计算全部通过 PyTorch(torch 2.10.0+corex) 走 CoreX ivcore11。仓库没有需要 nvcc/clang 编译的原生扩展，因此 compile_status=not_applicable。",
+  "native_sources_found": {
+    "cu_files": 0,
+    "cmakelists": 0,
+    "cpp_extensions": 0,
+    "setup_ext_modules": false
+  },
+  "install": {
+    "command": "python3 -m pip install -e \".[tests,pyg,lightning]\"",
+    "result": "success",
+    "note": "editable 安装成功；未重装 torch（已满足 torch>=2.0，保留 CoreX 构建 torch 2.10.0+corex.4.5.0.20260630）。"
+  },
+  "torch_runtime": {
+    "torch_version": "2.10.0+corex.4.5.0.20260630",
+    "cuda_available": true,
+    "device_count": 2,
+    "device_name": "Iluvatar BI-V150"
+  }
+}
