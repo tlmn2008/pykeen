@@ -39,12 +39,12 @@
   "github": {
     "fork_url": "https://github.com/tlmn2008/pykeen",
     "branch": "corex-port",
-    "default_branch": "master",
-    "default_branch_status": "not_attempted",
+    "default_branch": "corex-port",
+    "default_branch_status": "success",
     "compare_url": "https://github.com/tlmn2008/pykeen/compare/master...corex-port",
-    "push_commit": "",
-    "push_status": "pending",
-    "pushed_at": ""
+    "push_commit": "0c1d13e8b9482ea61e8b20f08b6132c2d67658ea",
+    "push_status": "success",
+    "pushed_at": "2026-07-24T20:12:00+08:00"
   },
 
   "local_logs": {
