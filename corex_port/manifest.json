@@ -8,16 +8,13 @@
   "migration_finished_at": "2026-07-24T20:10:00+08:00",
   "sdk_version": "CoreX /usr/local/corex (clang++, ivcore11); torch 2.10.0+corex.4.5.0.20260630",
   "skill_version": "corex-cuda-compatible-migration",
-
   "compile_status": "not_applicable",
   "test_status": "partial_pass",
   "overall_status": "partial",
-
   "tests_run": 3010,
   "tests_passed": 2811,
   "tests_failed": 2,
   "tests_skipped": 197,
-
   "summary": "pykeen 是纯 Python 知识图谱嵌入库，无第一方 CUDA 源码（无 .cu/CMake/扩展模块），GPU 计算全部通过 PyTorch(torch 2.10.0+corex) 走 CoreX ivcore11，故 compile_status=not_applicable。已用 CoreX 版 torch 安装 pykeen 并确认 torch.cuda 识别 2 张 Iluvatar BI-V150；运行完整 tests/ 套件（3010 用例），GPU 相关路径真实在 ivcore11 上执行，最终 2811 通过 / 2 失败 / 197 跳过。2 处失败均非 CoreX 硬件问题（torch_sparse 缺 METIS 构建、上游 dropout 断言在 CPU 亦复现），已在 blockers.json 记录并附尝试。",
   "key_adaptations": [
     "环境修正：torch 依赖 libmpi.so.40，将 /usr/local/openmpi/lib 加入 LD_LIBRARY_PATH 后 torch.cuda 可用（device_count=2）。",
@@ -35,7 +32,19 @@
     "torch_sparse 未启用 METIS → 装 libmetis-dev 并用 CoreX clang++ 重建（FORCE_ONLY_CPU/WITH_METIS），解决 omp.h 后卡在 torch_sparse↔METIS 5.1.0 API 签名不匹配；非 CoreX 问题，保留 1 个 failed。",
     "WikidataVisualRepresentation dropout 断言失败 → CPU 上同样复现，确认非 CoreX，保留 1 个 failed。"
   ],
-
+  "upstream_assessment": {
+    "upstreamable": "partial",
+    "nvidia_compatible": "preserved",
+    "notes": "无第一方 CUDA 源码;src/pykeen/nn/vision/representation.py 显式 from torchvision.models import feature_extraction 为附加式健壮性修复(对两端无害)可回上游;tests/test_lightning.py 钉 devices=1 为 ≤2GPU 红线的测试配置调整。无硬件 terminal。CLA 需签。"
+  },
+  "bugfixes": [
+    {
+      "file": "src/pykeen/nn/vision/representation.py",
+      "description": "代码依赖 torchvision.models.feature_extraction 的隐式副作用导入，部分 torchvision 构建不自动导入该子模块导致 AttributeError;改为显式 import。属对隐式依赖的健壮性修复，通用有益。",
+      "upstream_worthy": true,
+      "status": "fixed_local"
+    }
+  ],
   "github": {
     "fork_url": "https://github.com/tlmn2008/pykeen",
     "branch": "corex-port",
@@ -46,7 +55,6 @@
     "push_status": "success",
     "pushed_at": "2026-07-24T20:12:00+08:00"
   },
-
   "local_logs": {
     "compile_log": "corex_port/build/torch_sparse_metis_build.log (METIS 重建尝试日志；本仓库无常规编译步骤)",
     "test_log": "corex_port/test/test.log",
