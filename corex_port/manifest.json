@@ -33,9 +33,8 @@
     "WikidataVisualRepresentation dropout 断言失败 → CPU 上同样复现，确认非 CoreX，保留 1 个 failed。"
   ],
   "upstream_assessment": {
-    "upstreamable": "partial",
-    "nvidia_compatible": "preserved",
-    "notes": "无第一方 CUDA 源码;src/pykeen/nn/vision/representation.py 显式 from torchvision.models import feature_extraction 为附加式健壮性修复(对两端无害)可回上游;tests/test_lightning.py 钉 devices=1 为 ≤2GPU 红线的测试配置调整。无硬件 terminal。CLA 需签。"
+    "upstream_status": "ready",
+    "notes": "无第一方 CUDA 源码;src/pykeen/nn/vision/representation.py 显式 from torchvision.models import feature_extraction 为附加式健壮性修复(对两端无害,见 bugfixes)可回上游;tests/test_lightning.py 钉 devices=1 为 ≤2GPU 红线的测试配置调整。无硬件 terminal,默认路径不回归,可直接提 PR。CLA 需签。"
   },
   "bugfixes": [
     {
