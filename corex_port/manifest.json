@@ -6,7 +6,7 @@
   "source_branch": "master",
   "migration_started_at": "2026-07-24T18:56:00+08:00",
   "migration_finished_at": "2026-07-24T20:10:00+08:00",
-  "sdk_version": "CoreX /usr/local/corex (clang++, ivcore11); torch 2.10.0+corex.4.5.0.20260630",
+  "sdk_version": "CoreX 4.5.0.20260630",
   "skill_version": "corex-cuda-compatible-migration",
   "compile_status": "not_applicable",
   "test_status": "partial_pass",
