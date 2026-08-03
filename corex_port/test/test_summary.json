@@ -1,35 +1,11 @@
 {
-  "repo": "pykeen",
-  "device": "Iluvatar BI-V150 (ivcore11)",
-  "torch_version": "2.10.0+corex.4.5.0.20260630",
-  "test_command": "python3 -m pytest tests/ -v -rA --timeout=600 --timeout-method=thread -p no:cacheprovider",
-  "scope": "完整 tests/ 套件（3010 个用例，另含 395 个 unittest subTest）。resolve_device() 默认 cuda，GPU 相关用例真实运行在 ivcore11。",
   "tests_run": 3010,
   "tests_passed": 2811,
   "tests_failed": 2,
   "tests_skipped": 197,
+  "run_command": "python3 -m pytest tests/ -v -rA --timeout=600 --timeout-method=thread -p no:cacheprovider",
   "duration_seconds": 1023,
-  "metrics": [
-    {
-      "name": "pass_rate_over_executed",
-      "metric_type": "pass_rate",
-      "value": 0.99929,
-      "unit": "ratio",
-      "config": "passed/(passed+failed)=2811/2813",
-      "device": "ivcore11",
-      "source": "pytest"
-    },
-    {
-      "name": "pass_rate_over_collected",
-      "metric_type": "pass_rate",
-      "value": 0.93389,
-      "unit": "ratio",
-      "config": "passed/collected=2811/3010",
-      "device": "ivcore11",
-      "source": "pytest"
-    }
-  ],
-  "failed_tests": [
+  "failures": [
     {
       "name": "tests/test_nn/test_node_piece.py::MetisAnchorTokenizerTests::test_call",
       "reason": "RuntimeError: Not compiled with METIS support（torch_sparse 预编译 wheel 未启用 METIS）。非 CoreX 问题，见 blockers.json:torch-sparse-no-metis。"
@@ -88,5 +64,26 @@
       "legitimate": true,
       "note": "归纳式模型不适用于这些运行路径，上游设计约束，与 CoreX 无关。"
     }
-  ]
+  ],
+  "metrics": [
+    {
+      "name": "pass_rate_over_executed",
+      "metric_type": "pass_rate",
+      "value": 0.99929,
+      "unit": "ratio",
+      "config": "passed/(passed+failed)=2811/2813",
+      "device": "ivcore11",
+      "source": "pytest"
+    },
+    {
+      "name": "pass_rate_over_collected",
+      "metric_type": "pass_rate",
+      "value": 0.93389,
+      "unit": "ratio",
+      "config": "passed/collected=2811/3010",
+      "device": "ivcore11",
+      "source": "pytest"
+    }
+  ],
+  "notes": "repo: pykeen\ndevice: Iluvatar BI-V150 (ivcore11)\ntorch_version: 2.10.0+corex.4.5.0.20260630\nscope: 完整 tests/ 套件（3010 个用例，另含 395 个 unittest subTest）。resolve_device() 默认 cuda，GPU 相关用例真实运行在 ivcore11。"
 }

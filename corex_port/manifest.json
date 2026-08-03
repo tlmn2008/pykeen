@@ -24,14 +24,6 @@
     "安装缺失依赖 absl-py 修复 tensorboard tracker 用例。",
     "FP64：未遇 double/float64 相关失败，pykeen 默认 float32，无需精度降级。"
   ],
-  "terminal_blockers": [],
-  "workaround_blockers": [
-    "lightning 多卡 DDP/NCCL 初始化失败 → 改 devices=1 单卡（已解决）。",
-    "torchvision.models.feature_extraction 子模块未自动导入 → 显式 import（已解决）。",
-    "tensorboard 缺 absl 依赖 → pip install absl-py（已解决）。",
-    "torch_sparse 未启用 METIS → 装 libmetis-dev 并用 CoreX clang++ 重建（FORCE_ONLY_CPU/WITH_METIS），解决 omp.h 后卡在 torch_sparse↔METIS 5.1.0 API 签名不匹配；非 CoreX 问题，保留 1 个 failed。",
-    "WikidataVisualRepresentation dropout 断言失败 → CPU 上同样复现，确认非 CoreX，保留 1 个 failed。"
-  ],
   "upstream_assessment": {
     "upstream_status": "ready",
     "notes": "无第一方 CUDA 源码;src/pykeen/nn/vision/representation.py 显式 from torchvision.models import feature_extraction 为附加式健壮性修复(对两端无害,见 bugfixes)可回上游;tests/test_lightning.py 钉 devices=1 为 ≤2GPU 红线的测试配置调整。无硬件 terminal,默认路径不回归,可直接提 PR。CLA 需签。"
